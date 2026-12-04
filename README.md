@@ -52,6 +52,16 @@ Web 下次启动时自动加载包内 patch，不用手改 profile 的 `cordis.p
 `scriptPath` / `logPath` 留空时取 `workspacePath` 的上一级目录，适合
 `<workspace>/wake/runs` 这种布局。
 
+### 在设置页里改（不重启）
+
+组合条目是 base；设置服务在场时，插件用 `ctx.settings.installSection` 注册一个
+`wake-timer` 命名空间，于是 **设置 → 插件 → 插件配置** 里会多出一张卡片，字段就是上面这四项。
+
+- 页面上改的值写进 `$DSH_HOME/settings.yaml` 的 `wake-timer:` 段，覆盖 patch 里的 base
+- 改过的字段带「已覆盖」徽标，点「恢复默认」回到 patch 那层
+- `intervalMs` 当场生效：定时器是递归 `setTimeout`，下一轮就按新间隔走
+- 设置服务不在场（没挂 `dsh-settings-file`）时只读组合条目，行为与没有这段一致
+
 ## 运行时会写哪些文件
 
 都在 `workspacePath` 的上一级目录：

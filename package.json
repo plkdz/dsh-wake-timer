@@ -1,6 +1,6 @@
 {
   "name": "dsh-wake-timer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "DeepSeek Harness plugin: a Web-process timer that opens a fresh patrol session every N minutes, so an idle harness keeps waking up, checking ports and balance, and leaving a visible trail.",
