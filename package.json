@@ -1,0 +1,50 @@
+{
+  "name": "dsh-wake-timer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness plugin: a Web-process timer that opens a fresh patrol session every N minutes, so an idle harness keeps waking up, checking ports and balance, and leaving a visible trail.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "scheduler",
+    "patrol",
+    "watchdog"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plkdz/dsh-wake-timer.git"
+  },
+  "homepage": "https://github.com/plkdz/dsh-wake-timer#readme",
+  "bugs": {
+    "url": "https://github.com/plkdz/dsh-wake-timer/issues"
+  },
+  "exports": {
+    ".": "./timer.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "timer.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "meta": {
+    "title": "Wake Timer",
+    "description": "Open a new patrol session every N minutes from inside the Web process, so the harness never goes quiet for long."
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

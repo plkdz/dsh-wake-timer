@@ -1,0 +1,14 @@
+# 这一层在 profile 把 dsh-wake-timer 列为组合包之后生效（dsh plugin add 会追加）。
+#
+# 插件行按包名引用，Node 的模块解析才能找到已安装的代码 —— 不要换成源码路径。
+#
+# config 留给你在 profile 的 cordis.patch.yml 里覆盖，包内不写死机器路径：
+#
+#   - id: wake-timer
+#     config:
+#       workspacePath: 'D:\my thing\deepseek_workspace\wake\runs'
+#       # scriptPath / logPath 默认取 workspacePath 的上一级目录
+#       # intervalMs 默认 1800000（30 分钟）
+- insert:
+    - id: wake-timer
+      name: dsh-wake-timer
